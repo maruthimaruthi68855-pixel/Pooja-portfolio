@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pooja G — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0d1b2a;
+    --navy-mid: #1a2e45;
+    --navy-light: #243b55;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f8f5ef;
+    --cream-dark: #ede9e0;
+    --white: #ffffff;
+    --text-muted: #8a9bb0;
+    --font-display: 'Cormorant Garamond', serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(248,245,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    animation: fadeDown 0.8s ease both;
+  }
+  .nav-logo {
+    font-family: var(--font-display);
+    font-size: 1.4rem; font-weight: 500; letter-spacing: 0.05em;
+    color: var(--navy); text-decoration: none;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 400; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--navy-mid);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    background: var(--navy);
+    overflow: hidden;
+  }
+  .hero-bg-lines {
+    position: absolute; inset: 0; opacity: 0.06;
+    background-image:
+      repeating-linear-gradient(90deg, #fff 0, #fff 1px, transparent 1px, transparent 80px),
+      repeating-linear-gradient(0deg, #fff 0, #fff 1px, transparent 1px, transparent 80px);
+  }
+  .hero-circle {
+    position: absolute; right: -10rem; top: 50%; transform: translateY(-50%);
+    width: 640px; height: 640px; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.15);
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-circle::before {
+    content: ''; position: absolute; inset: 3rem; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+  .hero-circle::after {
+    content: ''; position: absolute; inset: 6rem; border-radius: 50%;
+    border: 1px solid rgba(201,168,76,0.08);
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 700px; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid rgba(201,168,76,0.4);
+    padding: 0.4rem 1rem; border-radius: 2px; margin-bottom: 2rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-name {
+    font-family: var(--font-display);
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--white); letter-spacing: -0.01em;
+    animation: fadeUp 0.8s 0.35s ease both;
+  }
+  .hero-name em { font-style: italic; color: var(--gold-light); }
+  .hero-desc {
+    margin-top: 1.5rem; font-size: 1.05rem; font-weight: 300;
+    line-height: 1.8; color: rgba(255,255,255,0.6);
+    max-width: 500px;
+    animation: fadeUp 0.8s 0.5s ease both;
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.65s ease both;
+  }
+  .btn-primary {
+    padding: 0.85rem 2rem; background: var(--gold); color: var(--navy);
+    font-family: var(--font-body); font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border: none; border-radius: 2px; cursor: pointer;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline {
+    padding: 0.85rem 2rem; background: transparent; color: rgba(255,255,255,0.7);
+    font-family: var(--font-body); font-size: 0.82rem; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.25); border-radius: 2px; cursor: pointer;
+    text-decoration: none; transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.3); font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    animation: fadeUp 0.8s 1s ease both;
+  }
+  .scroll-line {
+    width: 1px; height: 40px; background: linear-gradient(to bottom, rgba(201,168,76,0.6), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  /* ── SECTIONS COMMON ── */
+  section { padding: 6rem 4rem; }
+  .section-label {
+    font-size: 0.7rem; font-weight: 500; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 300;
+    color: var(--navy); line-height: 1.15;
+  }
+  .section-title em { font-style: italic; }
+  .divider {
+    width: 3rem; height: 1px; background: var(--gold); margin: 1.5rem 0;
+  }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1.4fr; gap: 5rem; align-items: center;
+    margin-top: 3rem;
+  }
+  .about-avatar-wrap {
+    position: relative;
+  }
+  .about-avatar {
+    width: 100%; aspect-ratio: 3/4; background: var(--cream);
+    border-radius: 4px; overflow: hidden; position: relative;
+    border: 1px solid var(--cream-dark);
+  }
+  .avatar-placeholder {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1rem;
+  }
+  .avatar-monogram {
+    width: 100px; height: 100px; border-radius: 50%;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-display); font-size: 2.4rem; font-weight: 300;
+    color: var(--gold-light); letter-spacing: 0.05em;
+  }
+  .avatar-caption {
+    font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .about-frame {
+    position: absolute; top: -0.8rem; left: -0.8rem; right: 0.8rem; bottom: 0.8rem;
+    border: 1px solid rgba(201,168,76,0.3); border-radius: 4px; pointer-events: none;
+  }
+  .about-stats {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .stat-card {
+    padding: 1.2rem; border-left: 2px solid var(--gold);
+    background: var(--cream); border-radius: 0 4px 4px 0;
+  }
+  .stat-num {
+    font-family: var(--font-display); font-size: 2rem; font-weight: 300; color: var(--navy);
+  }
+  .stat-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.2rem; letter-spacing: 0.05em; }
+  .about-text { font-size: 1rem; line-height: 1.85; color: #3a4a5a; }
+  .about-text p + p { margin-top: 1rem; }
+  .about-highlights { margin-top: 2rem; display: flex; flex-direction: column; gap: 0.75rem; }
+  .highlight-item {
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.9rem; color: var(--navy-mid);
+  }
+  .highlight-dot {
+    width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--cream); }
+  .skills-intro { max-width: 560px; font-size: 1rem; line-height: 1.8; color: #3a4a5a; margin-top: 1rem; }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .skill-card {
+    background: var(--white); border: 1px solid var(--cream-dark);
+    border-radius: 4px; padding: 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: var(--gold); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .skill-card:hover::before { transform: scaleX(1); }
+  .skill-card:hover { border-color: rgba(201,168,76,0.4); transform: translateY(-2px); }
+  .skill-icon {
+    width: 44px; height: 44px; border-radius: 8px;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+  .skill-icon svg { width: 22px; height: 22px; }
+  .skill-card h3 { font-size: 1rem; font-weight: 500; color: var(--navy); margin-bottom: 0.75rem; }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+  .tag {
+    font-size: 0.72rem; padding: 0.3rem 0.75rem;
+    background: var(--cream); color: var(--navy-mid);
+    border-radius: 2px; border: 1px solid var(--cream-dark);
+    letter-spacing: 0.05em;
+  }
+  .skill-bar-wrap { margin-top: 0.5rem; }
+  .skill-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+  .skill-name { font-size: 0.78rem; color: var(--navy-mid); }
+  .skill-pct { font-size: 0.72rem; color: var(--text-muted); }
+  .skill-bar { height: 3px; background: var(--cream-dark); border-radius: 2px; overflow: hidden; }
+  .skill-fill { height: 100%; background: var(--gold); border-radius: 2px; width: 0; transition: width 1.2s ease; }
+
+  /* ── PROJECTS ── */
+  #projects { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 3rem; }
+  .project-card {
+    border: 1px solid var(--cream-dark); border-radius: 4px; overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    background: var(--white);
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(13,27,42,0.08); }
+  .project-thumb {
+    height: 180px; background: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .project-thumb-inner {
+    display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  }
+  .project-thumb-icon {
+    width: 56px; height: 56px; border-radius: 12px;
+    background: rgba(201,168,76,0.15); display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(201,168,76,0.3);
+  }
+  .project-thumb-icon svg { width: 28px; height: 28px; }
+  .project-num {
+    font-family: var(--font-display); font-size: 0.75rem; color: rgba(201,168,76,0.5);
+    letter-spacing: 0.2em;
+  }
+  .project-body { padding: 1.5rem; }
+  .project-category {
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.5rem;
+  }
+  .project-title { font-size: 1.05rem; font-weight: 500; color: var(--navy); margin-bottom: 0.5rem; }
+  .project-desc { font-size: 0.87rem; line-height: 1.7; color: #5a6a7a; }
+  .project-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--cream-dark); display: flex; justify-content: space-between; align-items: center; }
+  .project-tags-mini { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+  .tag-mini { font-size: 0.65rem; padding: 0.2rem 0.5rem; background: var(--cream); color: var(--text-muted); border-radius: 2px; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--navy); }
+  #education .section-title { color: var(--white); }
+  #education .section-label { color: var(--gold); }
+  .timeline { margin-top: 3rem; position: relative; }
+  .timeline::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 1px; background: rgba(201,168,76,0.2); }
+  .timeline-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; position: relative; }
+  .timeline-dot {
+    width: 24px; height: 24px; border-radius: 50%; flex-shrink: 0;
+    background: var(--navy); border: 2px solid var(--gold);
+    display: flex; align-items: center; justify-content: center; margin-top: 0.2rem;
+  }
+  .timeline-dot-inner { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); }
+  .timeline-content { flex: 1; }
+  .timeline-year {
+    font-size: 0.72rem; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.4rem;
+  }
+  .timeline-title { font-family: var(--font-display); font-size: 1.3rem; font-weight: 400; color: var(--white); margin-bottom: 0.3rem; }
+  .timeline-sub { font-size: 0.87rem; color: var(--text-muted); line-height: 1.6; }
+  .timeline-badge {
+    display: inline-block; margin-top: 0.5rem;
+    font-size: 0.7rem; padding: 0.25rem 0.75rem;
+    background: rgba(201,168,76,0.1); color: var(--gold-light);
+    border: 1px solid rgba(201,168,76,0.25); border-radius: 2px;
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--cream); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+  .contact-info p { font-size: 1rem; line-height: 1.8; color: #3a4a5a; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    padding: 1rem 1.25rem; background: var(--white);
+    border: 1px solid var(--cream-dark); border-radius: 4px;
+    text-decoration: none; color: var(--navy);
+    transition: border-color 0.2s, transform 0.15s;
+    font-size: 0.9rem;
+  }
+  .contact-link:hover { border-color: var(--gold); transform: translateX(4px); }
+  .contact-link-icon {
+    width: 36px; height: 36px; border-radius: 6px;
+    background: var(--navy); display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .contact-link-icon svg { width: 18px; height: 18px; }
+  .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--navy-mid); }
+  .form-group input, .form-group textarea {
+    padding: 0.85rem 1rem; background: var(--white);
+    border: 1px solid var(--cream-dark); border-radius: 4px;
+    font-family: var(--font-body); font-size: 0.9rem; color: var(--navy);
+    outline: none; transition: border-color 0.2s;
+    resize: vertical;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { min-height: 110px; }
+  .btn-send {
+    padding: 0.9rem 2rem; background: var(--navy); color: var(--gold-light);
+    font-family: var(--font-body); font-size: 0.82rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    border: none; border-radius: 4px; cursor: pointer;
+    transition: background 0.2s; align-self: flex-start;
+  }
+  .btn-send:hover { background: var(--navy-light); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy); color: rgba(255,255,255,0.4);
+    text-align: center; padding: 2rem 4rem;
+    font-size: 0.78rem; letter-spacing: 0.05em;
+  }
+  footer span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes pulse { 0%, 100% { transform: translateY(-50%) scale(1); opacity: 1; } 50% { transform: translateY(-50%) scale(1.03); opacity: 0.8; } }
+  @keyframes scrollLine { 0%, 100% { opacity: 1; transform: scaleY(1); } 50% { opacity: 0.3; transform: scaleY(0.6); } }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 4rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-circle { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Pooja <span>G.</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-circle"></div>
+  <div class="hero-content">
+    <div class="hero-tag">B.Com · 4th Semester · 2025</div>
+    <h1 class="hero-name">Pooja<br><em>Ganapathi.</em></h1>
+    <p class="hero-desc">Commerce student with a passion for finance, creative thinking, and building real-world skills across accounting, digital media, and beyond.</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View My Work</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Introduction</div>
+  <h2 class="section-title">About <em>Me</em></h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-avatar-wrap reveal">
+      <div class="about-avatar">
+        <div class="avatar-placeholder">
+          <div class="avatar-monogram">PG</div>
+          <p class="avatar-caption">Pooja G. · B.Com Student</p>
+        </div>
+      </div>
+      <div class="about-frame"></div>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-num">4<span style="font-size:1rem;color:var(--text-muted)">th</span></div>
+          <div class="stat-label">Semester</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">3+</div>
+          <div class="stat-label">Projects Done</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">B.Com</div>
+          <div class="stat-label">Degree</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">2026</div>
+          <div class="stat-label">Graduating</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <div class="about-text">
+        <p>Hi, I'm Pooja — a 4th semester B.Com student with a genuine curiosity for how numbers, markets, and creative ideas come together. I believe that commerce is not just about balance sheets; it's about understanding people, businesses, and the world.</p>
+        <p>I bring together a strong foundation in accounting and finance with a growing interest in content creation, digital tools, and real-world business applications. I'm always looking for opportunities to learn, grow, and make an impact.</p>
+        <p>Beyond academics, I enjoy exploring creative projects, staying updated on market trends, and finding ways to blend analytical thinking with fresh ideas.</p>
+      </div>
+      <div class="about-highlights">
+        <div class="highlight-item"><div class="highlight-dot"></div> Strong foundation in Financial Accounting & Cost Accounting</div>
+        <div class="highlight-item"><div class="highlight-dot"></div> Hands-on experience with Tally, MS Excel & business tools</div>
+        <div class="highlight-item"><div class="highlight-dot"></div> Keen interest in content creation & social media strategy</div>
+        <div class="highlight-item"><div class="highlight-dot"></div> Active participant in college seminars, fests & cultural events</div>
+        <div class="highlight-item"><div class="highlight-dot"></div> Quick learner with a passion for personal development</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Expertise</div>
+  <h2 class="section-title">My <em>Skills</em></h2>
+  <div class="divider"></div>
+  <p class="skills-intro">A blend of commerce fundamentals, digital tools, and creative abilities built through coursework, projects, and personal growth.</p>
+  <div class="skills-grid">
+
+    <!-- Finance & Accounting -->
+    <div class="skill-card reveal">
+      <div class="skill-icon">
+        <svg fill="none" stroke="#c9a84c" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 00-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 003 15h-.75"/></svg>
+      </div>
+      <h3>Finance & Accounting</h3>
+      <div class="skill-bar-wrap">
+        <div class="skill-row"><span class="skill-name">Financial Accounting</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        <div style="height:0.6rem"></div>
+        <div class="skill-row"><span class="skill-name">Cost Accounting</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        <div style="height:0.6rem"></div>
+        <div class="skill-row"><span class="skill-name">Taxation Basics</span><span class="skill-pct">70%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="70"></div></div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Tally Prime</span><span class="tag">Ledger Management</span><span class="tag">GST</span>
+      </div>
+    </div>
+
+    <!-- Business & Management -->
+    <div class="skill-card reveal" style="transition-delay:0.1s">
+      <div class="skill-icon">
+        <svg fill="none" stroke="#c9a84c" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"/></svg>
+      </div>
+      <h3>Business & Management</h3>
+      <div class="skill-bar-wrap">
+        <div class="skill-row"><span class="skill-name">Business Studies</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="88"></div></div>
+        <div style="height:0.6rem"></div>
+        <div class="skill-row"><span class="skill-name">Economics</span><span class="skill-pct">78%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="78"></div></div>
+        <div style="height:0.6rem"></div>
+        <div class="skill-row"><span class="skill-name">Marketing Basics</span><span class="skill-pct">75%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Market Analysis</span><span class="tag">Business Law</span><span class="tag">Strategy</span>
+      </div>
+    </div>
+
+    <!-- Digital & Tech -->
+    <div class="skill-card reveal" style="transition-delay:0.2s">
+      <div class="skill-icon">
+        <svg fill="none" stroke="#c9a84c" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25m18 0A2.25 2.25 0 0018.75 3H5.25A2.25 2.25 0 003 5.25m18 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 7.409a2.25 2.25 0 01-1.07-1.916V5.25"/></svg>
+      </div>
+      <h3>Digital & Tech Skills</h3>
+      <div class="skill-bar-wrap">
+        <div class="skill-row"><span class="skill-name">MS Excel</span><span class="skill-pct">82%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="82"></div></div>
+        <div style="height:0.6rem"></div>
+        <div class="skill-row"><span class="skill-name">MS Word & PowerPoint</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+        <div style="height:0.6rem"></div>
+        <div class="skill-row"><span class="skill-name">Canva & Design Tools</span><span class="skill-pct">76%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="76"></div></div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Google Workspace</span><span class="tag">Canva</span><span class="tag">Tally</span>
+      </div>
+    </div>
+
+    <!-- Content & Communication -->
+    <div class="skill-card reveal" style="transition-delay:0.3s">
+      <div class="skill-icon">
+        <svg fill="none" stroke="#c9a84c" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
+      </div>
+      <h3>Content & Communication</h3>
+      <div class="skill-bar-wrap">
+        <div class="skill-row"><span class="skill-name">Content Writing</span><span class="skill-pct">80%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="80"></div></div>
+        <div style="height:0.6rem"></div>
+        <div class="skill-row"><span class="skill-name">Social Media Management</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="85"></div></div>
+        <div style="height:0.6rem"></div>
+        <div class="skill-row"><span class="skill-name">Public Speaking</span><span class="skill-pct">72%</span></div>
+        <div class="skill-bar"><div class="skill-fill" data-width="72"></div></div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Instagram</span><span class="tag">Copywriting</span><span class="tag">Storytelling</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Portfolio</div>
+  <h2 class="section-title">Featured <em>Projects</em></h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-thumb">
+        <div class="project-thumb-inner">
+          <div class="project-thumb-icon">
+            <svg fill="none" stroke="#c9a84c" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14.25l6-6m4.5-3.493V21.75l-3.75-1.5-3.75 1.5-3.75-1.5-3.75 1.5V4.757c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0111.186 0c1.1.128 1.907 1.077 1.907 2.185z"/></svg>
+          </div>
+          <span class="project-num">01</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-category">Finance · Accounting</div>
+        <div class="project-title">GST Filing Simulation Project</div>
+        <p class="project-desc">Created a mock GST filing process for a hypothetical small business — including GSTR-1, GSTR-3B returns and input tax credit reconciliation using Tally and Excel.</p>
+      </div>
+      <div class="project-footer">
+        <div class="project-tags-mini"><span class="tag-mini">Tally</span><span class="tag-mini">GST</span><span class="tag-mini">Excel</span></div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="transition-delay:0.1s">
+      <div class="project-thumb">
+        <div class="project-thumb-inner">
+          <div class="project-thumb-icon">
+            <svg fill="none" stroke="#c9a84c" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.34 15.84c-.688-.06-1.386-.09-2.09-.09H7.5a4.5 4.5 0 110-9h.75c.704 0 1.402-.03 2.09-.09m0 9.18c.253.962.584 1.892.985 2.783.247.55.06 1.21-.463 1.511l-.657.38c-.551.318-1.26.117-1.527-.461a20.845 20.845 0 01-1.44-4.282m3.102.069a18.03 18.03 0 01-.59-4.59c0-1.586.205-3.124.59-4.59m0 9.18a23.848 23.848 0 018.835 2.535M10.34 6.66a23.847 23.847 0 008.835-2.535m0 0A23.74 23.74 0 0018.795 3m.38 1.125a23.91 23.91 0 011.014 5.395m-1.014 8.855c-.118.38-.245.754-.38 1.125m.38-1.125a23.91 23.91 0 001.014-5.395m0-3.46c.495.413.811 1.035.811 1.73 0 .695-.316 1.317-.811 1.73m0-3.46a24.347 24.347 0 010 3.46"/></svg>
+          </div>
+          <span class="project-num">02</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-category">Marketing · Content</div>
+        <div class="project-title">Brand Campaign — College Fest</div>
+        <p class="project-desc">Led the social media strategy and content creation for the college annual fest — designed posters, wrote copy, managed Instagram stories and achieved 2x engagement growth.</p>
+      </div>
+      <div class="project-footer">
+        <div class="project-tags-mini"><span class="tag-mini">Canva</span><span class="tag-mini">Instagram</span><span class="tag-mini">Copywriting</span></div>
+      </div>
+    </div>
+
+    <div class="project-card reveal" style="transition-delay:0.2s">
+      <div class="project-thumb">
+        <div class="project-thumb-inner">
+          <div class="project-thumb-icon">
+            <svg fill="none" stroke="#c9a84c" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3m0 0l.5 1.5m-.5-1.5h-9.5m0 0l-.5 1.5M9 11.25v1.5M12 9v3.75m3-6v6"/></svg>
+          </div>
+          <span class="project-num">03</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-category">Finance · Research</div>
+        <div class="project-title">Stock Market Analysis — Study Report</div>
+        <p class="project-desc">Analysed the performance of 5 listed Indian companies over 6 months using ratio analysis, trend charts, and financial news — presented findings as a structured B.Com report.</p>
+      </div>
+      <div class="project-footer">
+        <div class="project-tags-mini"><span class="tag-mini">Excel</span><span class="tag-mini">Ratio Analysis</span><span class="tag-mini">Research</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Journey</div>
+  <h2 class="section-title">Education &amp; <em>Achievements</em></h2>
+  <div class="divider" style="background:var(--gold)"></div>
+  <div class="timeline">
+
+    <div class="timeline-item reveal">
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-year">2023 — Present</div>
+        <div class="timeline-title">Bachelor of Commerce (B.Com)</div>
+        <div class="timeline-sub">Currently in 4th Semester · Specialisation in Finance & Accounting<br>Pursuing a comprehensive understanding of commerce, taxation, economics, and business strategy.</div>
+        <div class="timeline-badge">4th Semester · 2025</div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal" style="transition-delay:0.1s">
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-year">2021 — 2023</div>
+        <div class="timeline-title">12th Standard — Commerce Stream</div>
+        <div class="timeline-sub">Completed higher secondary with a strong foundation in Accountancy, Business Studies, Economics, and Mathematics.</div>
+        <div class="timeline-badge">Commerce Stream</div>
+      </div>
+    </div>
+
+    <div class="timeline-item reveal" style="transition-delay:0.2s">
+      <div class="timeline-dot"><div class="timeline-dot-inner"></div></div>
+      <div class="timeline-content">
+        <div class="timeline-year">Certifications</div>
+        <div class="timeline-title">Online Courses & Workshops</div>
+        <div class="timeline-sub">Completed workshops on Tally Prime, MS Excel for Finance, Digital Marketing Basics, and participated in college-level commerce seminars and case study competitions.</div>
+        <div class="timeline-badge">Self-Development</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's Connect</div>
+  <h2 class="section-title">Get in <em>Touch</em></h2>
+  <div class="divider"></div>
+  <div class="contact-grid">
+    <div class="reveal">
+      <p>Whether it's a collaboration, an internship opportunity, or just a friendly hello — I'd love to hear from you. Feel free to reach out through any of the channels below.</p>
+      <div class="contact-links">
+        <a href="mailto:pooja@email.com" class="contact-link">
+          <div class="contact-link-icon">
+            <svg fill="none" stroke="#c9a84c" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0.08em;margin-bottom:0.2rem">Email</div>
+            pooja.g@email.com
+          </div>
+        </a>
+        <a href="https://linkedin.com" target="_blank" class="contact-link">
+          <div class="contact-link-icon">
+            <svg fill="#c9a84c" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0.08em;margin-bottom:0.2rem">LinkedIn</div>
+            linkedin.com/in/pooja-g
+          </div>
+        </a>
+        <a href="https://instagram.com" target="_blank" class="contact-link">
+          <div class="contact-link-icon">
+            <svg fill="#c9a84c" viewBox="0 0 24 24" style="width:18px;height:18px"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+          </div>
+          <div>
+            <div style="font-size:0.72rem;color:var(--text-muted);letter-spacing:0.08em;margin-bottom:0.2rem">Instagram</div>
+            @pooja.g
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="reveal" style="transition-delay:0.15s">
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Rahul Sharma" required>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com" required>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Hi Pooja, I'd love to connect about..." required></textarea>
+        </div>
+        <button type="submit" class="btn-send" id="send-btn">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed with care &nbsp;·&nbsp; <span>Pooja G.</span> &nbsp;·&nbsp; B.Com · 2025 &nbsp;·&nbsp; All rights reserved</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => obs.observe(el));
+
+  // Skill bars on scroll
+  const fills = document.querySelectorAll('.skill-fill');
+  const barObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const w = e.target.getAttribute('data-width');
+        setTimeout(() => { e.target.style.width = w + '%'; }, 200);
+        barObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  fills.forEach(el => barObs.observe(el));
+
+  // Smooth nav active
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 20 ? '0 2px 24px rgba(13,27,42,0.08)' : 'none';
+  });
+
+  // Form submit
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('send-btn');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = '#3a6b3a';
+    btn.style.color = '#fff';
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      btn.style.color = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
